@@ -46,3 +46,4 @@ adsb:
         - B748 # Boeing 747-8
         - B74S # Boeing 747SP
         - BLCF # Boeing 747-400LCF Dreamlifter
+units: metric
