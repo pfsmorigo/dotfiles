@@ -151,7 +151,7 @@ Some packages target system-wide paths (`/etc/` or `/usr/share/`) and include Ma
 
 | Package | Description | Target Paths |
 | :--- | :--- | :--- |
-| **`hyprland`** | [Hyprland](https://hyprland.org/) dynamic tiling Wayland compositor setup with environment exports (`~/.local/bin` in `PATH`), window rules, multi-monitor configuration, keybindings, dynamic border/gap toggle script (`Super + B`), persistent floating rule generator script (`Super + Alt + V`, `Super + Alt + Shift + V`), screenshot script using `grim` + `slurp` (`Super + \` / `Print`, `Super + Shift + \` / `Shift + Print`), lock screen ([hyprlock](https://wiki.hyprland.org/Hypr-Ecosystem/hyprlock/)), and screen lock / DPMS display idle management ([hypridle](https://wiki.hyprland.org/Hypr-Ecosystem/hypridle/)). | `~/.config/hypr/hyprland.conf`, `~/.config/hypr/hyprlock.conf`, `~/.config/hypr/hypridle.conf`, `~/.config/hypr/rules-floating.conf`, `~/.config/hypr/scripts/` |
+| **`hyprland`** | [Hyprland](https://hyprland.org/) dynamic tiling Wayland compositor setup with environment exports (`~/.local/bin` in `PATH`), application workspace assignments and tiling rules (Chrome on 501, Nautilus on 502, Obsidian on 503, Creality on 504, Steam on 505), launch shortcuts (`Super + Ctrl + W/E/O/G`), XWayland scaling configuration (`force_zero_scaling`), multi-monitor configuration, keybindings, dynamic border/gap toggle script (`Super + B`), persistent floating rule generator script (`Super + Alt + V`, `Super + Alt + Shift + V`), screenshot script using `grim` + `slurp` (`Super + \` / `Print`, `Super + Shift + \` / `Shift + Print`), lock screen ([hyprlock](https://wiki.hyprland.org/Hypr-Ecosystem/hyprlock/)), and screen lock / DPMS display idle management ([hypridle](https://wiki.hyprland.org/Hypr-Ecosystem/hypridle/)). | `~/.config/hypr/hyprland.conf`, `~/.config/hypr/hyprlock.conf`, `~/.config/hypr/hypridle.conf`, `~/.config/hypr/rules-floating.conf`, `~/.config/hypr/scripts/` |
 | **`waybar`** | Custom Wayland status bar featuring workspaces, CPU load, temperature, battery/power status, network status, Bluetooth/PulseAudio audio controls, and system tray. Battery icons use plain Unicode block glyphs for capacity plus monochrome battery/plug symbols from Noto Sans Symbols2. | `~/.config/waybar/config.jsonc`, `~/.config/waybar/style.css` |
 | **`swaync`** | [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter) notification daemon and interactive slide-out control center widget with MPRIS player, DND toggle, and Waybar integration. | `~/.config/swaync/config.json`, `~/.config/swaync/style.css` |
 | **`i3`** | [i3-gaps/i3wm](https://i3wm.org/) tiling window manager configuration with emoji workspace identifiers, Yaru orange/purple accents, and hostname-tailored `i3blocks` status bars (`reno`, `oslo`, `pisa`, `rome`). | `~/.config/i3/`, `~/.config/i3blocks/` |
@@ -168,7 +168,7 @@ Some packages target system-wide paths (`/etc/` or `/usr/share/`) and include Ma
 | Package | Description | Target Paths |
 | :--- | :--- | :--- |
 | **`fish`** | Primary interactive shell environment powered by [Fisher](https://github.com/jorgebucaran/fisher), the `bobthefish` prompt theme, git helper aliases, and kitty image protocol integration (`icat`). | `~/.config/fish/` |
-| **`bash`** | Interactive and fallback shell with strict XDG Base Directory variable exports, SSH agent socket discovery, quilt aliases, and automatic alias synchronization to `~/.bash_aliases`. | `~/.bashrc`, `~/.bash_profile`, `~/.inputrc` |
+| **`bash`** | Interactive and fallback shell with strict XDG Base Directory variable exports, SSH agent socket discovery, quilt aliases, application wrappers (`steam`), and automatic alias synchronization to `~/.bash_aliases`. | `~/.bashrc`, `~/.bash_profile`, `~/.inputrc` |
 | **`tmux`** | Terminal multiplexer configuration supporting true-color (24-bit), mouse support (`set -g mouse on`), Powerline symbols, status bar styling, direct window/console switching via `Alt+<0-9>`, and Vim-style navigation (`Alt+h`/`Alt+l`). | `~/.config/tmux/tmux.conf` |
 | **`screen`** | GNU Screen multiplexer configuration. | `~/.config/screenrc` |
 | **`ranger`** | Console file manager keybindings and previews. | `~/.config/ranger/rc.conf` |
@@ -252,6 +252,14 @@ Some packages target system-wide paths (`/etc/` or `/usr/share/`) and include Ma
   monitor = , preferred, auto, 2
   ```
   Run `hyprctl monitors` on your notebook to confirm the internal panel connector name (e.g., `eDP-1`), or adjust the scale to `1.25` / `1.5` for higher-resolution laptop screens.
+
+- **Electron & Wayland Fractional Scaling (Obsidian)**:
+  When running Electron apps (such as Obsidian) on Wayland with fractional monitor scaling (e.g. 1.5x, 1.67x), Chromium's native Wayland fractional scale protocol (`WaylandFractionalScaleV1`) can cause the inner viewport to shrink smaller than the window frame with misaligned click hitboxes, while Vulkan initialization triggers an Ozone platform error (`'--ozone-platform=wayland' is not compatible with Vulkan`).
+  A unified wrapper script managed by Ansible at `~/.local/bin/obsidian` wraps the versioned AppImage (`Obsidian.AppImage`) with the necessary flags:
+  ```bash
+  obsidian --ozone-platform-hint=auto --enable-features=UseOzonePlatform,WaylandWindowDecorations --disable-features=WaylandFractionalScaleV1,Vulkan
+  ```
+  This single wrapper script is called uniformly by terminal shells (Bash/Fish), the desktop application entry (`Obsidian.desktop`), and Hyprland launch shortcuts (`Super + Ctrl + O`). Additionally, `hyprland.conf` assigns Obsidian to workspace 503 (📝) borderless and tiled, and enables `force_zero_scaling` for XWayland windows.
 
 ---
 
