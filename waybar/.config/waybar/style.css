@@ -23,6 +23,7 @@ window#waybar {
 }
 
 #window {
+  background: rgba(200, 200, 200, 0.1);
   padding: 0px 15px;
 }
 
@@ -38,7 +39,7 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background: #61AFEF;
+  background: linear-gradient(45deg, rgba(51, 204, 255, 0.933) 0%, rgba(0, 255, 153, 0.933) 100%);
   color: white;
 }
 
