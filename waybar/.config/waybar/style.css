@@ -14,7 +14,8 @@ window#waybar {
 #workspaces button,
 #system-info .module,
 #window {
-  background: linear-gradient(180deg, #5F5F5F, #505050);
+  /* background: linear-gradient(180deg, #5F5F5F, #505050); */
+  background: linear-gradient(180deg, rgba(95, 95, 95, 0.5), rgba(80, 80, 80, 0.5));
   margin: 5px 3px;
   padding: 3px 7px;
   border-radius: 20px;
