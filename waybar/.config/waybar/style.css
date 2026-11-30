@@ -40,7 +40,8 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background: linear-gradient(45deg, rgba(51, 204, 255, 0.933) 0%, rgba(0, 255, 153, 0.933) 100%);
+  /* background: linear-gradient(45deg, rgba(51, 204, 255, 0.933) 0%, rgba(0, 255, 153, 0.933) 100%); */
+  background: linear-gradient(45deg, rgba(221, 72, 20, 0.933) 50%, rgba(119, 33, 111, 0.933) 100%);
   color: white;
 }
 
@@ -72,3 +73,6 @@ window#waybar {
 
 /* Horizontal, vertical, blur, spread, color */
 /* box-shadow: 2px 2px 5px 2px rgba(0, 0, 0, 0.5); */
+
+/* Machine-specific theme overrides (managed by apply_host_theme.sh) */
+@import "host.css";

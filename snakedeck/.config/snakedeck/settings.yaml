@@ -46,4 +46,45 @@ adsb:
         - B748 # Boeing 747-8
         - B74S # Boeing 747SP
         - BLCF # Boeing 747-400LCF Dreamlifter
-units: metric
+profiles_enabled: true
+clock:
+  items:
+    - id: alarm_5261694_1
+      type: alarm
+      label: Morning Alarm
+      enabled: false
+      time: 06:15
+    - id: world_clock_1258079_4
+      type: world_clock
+      label: Paris
+      enabled: true
+      timezone: Europe/Paris
+      city: Paris
+    - id: alarm_3560903_6
+      type: alarm
+      label: Alarm 2
+      enabled: false
+      time: 07:00
+    - id: timer_3589464_7
+      type: timer
+      label: Timer 1
+      enabled: true
+      duration: 300
+    - id: alarm_5243905_9
+      type: alarm
+      label: Workout
+      enabled: false
+      time: 07:00
+    - id: alarm_4962511_8
+      type: alarm
+      label: TestAlarm
+      enabled: false
+      time: 06:30
+    - id: stopwatch_9983318_8
+      type: stopwatch
+      label: Stopwatch 2
+      enabled: true
+    - id: stopwatch_4085500_9
+      type: stopwatch
+      label: Gaming
+      enabled: true

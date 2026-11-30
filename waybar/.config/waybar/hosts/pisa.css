@@ -1,0 +1,5 @@
+/* Pisa - Cyan / Mint */
+#workspaces button.active {
+    background: linear-gradient(45deg, rgba(51, 204, 255, 0.933), rgba(0, 255, 153, 0.933));
+    color: white;
+}

@@ -1,0 +1,5 @@
+/* Reno - Yaru Orange / Aubergine */
+#workspaces button.active {
+    background: linear-gradient(45deg, rgba(221, 72, 20, 0.933), rgba(119, 33, 111, 0.933));
+    color: white;
+}

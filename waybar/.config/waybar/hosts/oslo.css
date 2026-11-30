@@ -1,0 +1,5 @@
+/* Oslo - Nordic Violet / Blue */
+#workspaces button.active {
+    background: linear-gradient(45deg, rgba(187, 154, 247, 0.933), rgba(122, 162, 247, 0.933));
+    color: white;
+}

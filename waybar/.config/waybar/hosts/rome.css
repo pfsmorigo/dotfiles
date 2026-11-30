@@ -1,0 +1,5 @@
+/* Rome - Emerald / Forest Green */
+#workspaces button.active {
+    background: linear-gradient(45deg, rgba(115, 218, 202, 0.933), rgba(158, 206, 106, 0.933));
+    color: white;
+}
