@@ -27,43 +27,45 @@
 	"network": {
 		"interval": 1,
 		"format": "{ipaddr} {bandwidthDownBytes}",
-		"format-wifi": " {ipaddr} {bandwidthDownBytes}",
-		"format-ethernet": " {ipaddr} {bandwidthDownBytes}",
-		"format-disconnected": "",
+		"format-wifi": "📶 {ipaddr} {bandwidthDownBytes}",
+		"format-ethernet": "🌐 {ipaddr} {bandwidthDownBytes}",
+		"format-disconnected": "🚫",
 		"tooltip-format": "{ifname} ({ipaddr}) via {gwaddr}",
-		"tooltip-format-wifi": "{ifname} ({ipaddr}) ({essid} {signalStrength}%) via {gwaddr}\n⇣ {bandwidthDownBytes} ⇡ {bandwidthUpBytes}",
-		"tooltip-format-ethernet": "{ifname} ({ipaddr}) via {gwaddr}\n⇣ {bandwidthDownBytes} ⇡ {bandwidthUpBytes}",
+		"tooltip-format-wifi": "{ifname} ({ipaddr}) ({essid} {signalStrength}%) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
+		"tooltip-format-ethernet": "{ifname} ({ipaddr}) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
 		"tooltip-format-disconnected": "Disconnected",
 		"max-length": 50
 	},
 	"pulseaudio": {
 		"scroll-step": 5, // %, can be a float
 		"format": "{icon} {volume}%",
-		"format-bluetooth": "{icon} {volume}% ",
-		"format-bluetooth-muted": "{icon} {format_source}",
-		"format-muted": "{format_source}",
-		"format-source": "",
-		"format-source-muted": "",
+		"format-bluetooth": "{icon}🔵 {volume}% ",
+		"format-bluetooth-muted": "{icon}🔵 🔇",
+		"format-muted": "🔇",
+		"format-source": "🎙️",
+		"format-source-muted": "🔇",
 		"format-icons": {
-			"headphone": "",
-			"hands-free": "",
-			"headset": "",
-			"phone": "",
-			"portable": "",
-			"car": "",
-			"default": ["", "", ""]
+			"headphone": "🎧",
+			"hands-free": "🎧",
+			"headset": "🎧",
+			"phone": "📱",
+			"portable": "📱",
+			"car": "🚗",
+			"default": ["🔈", "🔉", "🔊"]
 		},
 		"on-click": "pavucontrol"
 	},
 	"load": {
 		"interval": 1,
-		"format": " {load1} {load5} {load15} "
+		"format": "⚙️ {load1}",
+		"format-alt": "⚙️ {load1} {load5} {load15}",
+		"tooltip-format": "Load average: {load1} (1m) / {load5} (5m) / {load15} (15m)"
 	},
 	"disk": {
 		"interval": 30,
 		"path": "/",
-		"format": " {free}",
-		"format-alt": " {free} ({percentage_free}%)",
+		"format": "🗄️ {free}",
+		"format-alt": "🗄️ {free} ({percentage_free}%)",
 		"tooltip-format": "{path}: {free} free ({percentage_free}%)\n{used} used of {total} ({percentage_used}%)",
 		"states": {
 			"warning": 85,
@@ -76,8 +78,8 @@
 		"critical-threshold": 80,
 		"interval": 2,
 		"format": "{icon} {temperatureC}°C",
-		"format-critical": "{icon} {temperatureC}°C",
-		"format-icons": ["", "", "", "", ""]
+		"format-critical": "🔥 {temperatureC}°C",
+		"format-icons": ["❄️", "🌡️", "🌡️", "🌡️", "🔥"]
 	},
 	"battery": {
 		"interval": 5,
@@ -89,13 +91,11 @@
 		"format-charging": "{icon} {capacity}%",
 		"format-plugged": "{icon} {capacity}%",
 		"format-icons": {
-			// FontAwesome: empty, quarter, half, three-quarters, full
-			"discharging": ["", "", "", "", ""],
-			// bolt (charging), plug (plugged/full/unknown)
-			"charging": [""],
-			"plugged": [""],
-			"full": [""],
-			"unknown": [""]
+			"discharging": ["🪫", "🪫", "🔋", "🔋", "🔋"],
+			"charging": ["⚡"],
+			"plugged": ["🔌"],
+			"full": ["🔌"],
+			"unknown": ["⚡"]
 		},
 		"format-time": "{H}h {M}m",
 		"tooltip-format": "{capacity}% ({time})"
@@ -127,14 +127,14 @@
 		"tooltip": false,
 		"format": "{icon}",
 		"format-icons": {
-			"notification": "<span foreground='#E06C75'></span>",
-			"none": "",
-			"dnd-notification": "<span foreground='#E06C75'></span>",
-			"dnd-none": "",
-			"inhibited-notification": "<span foreground='#E06C75'></span>",
-			"inhibited-none": "",
-			"dnd-inhibited-notification": "<span foreground='#E06C75'></span>",
-			"dnd-inhibited-none": ""
+			"notification": "🔔<span foreground='#E06C75'>•</span>",
+			"none": "🔔",
+			"dnd-notification": "🔕<span foreground='#E06C75'>•</span>",
+			"dnd-none": "🔕",
+			"inhibited-notification": "🔔<span foreground='#E06C75'>•</span>",
+			"inhibited-none": "🔔",
+			"dnd-inhibited-notification": "🔕<span foreground='#E06C75'>•</span>",
+			"dnd-inhibited-none": "🔕"
 		},
 		"return-type": "json",
 		"exec-if": "which swaync-client",
