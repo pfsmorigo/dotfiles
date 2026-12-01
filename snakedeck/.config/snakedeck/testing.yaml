@@ -4,10 +4,6 @@ deck:
 
   - card: recent_window
 
-  - card: media_player
-
-  - card: exit
-
   - card: back
 
   - card: custom
@@ -41,3 +37,5 @@ deck:
   - card: updates
     title: System Package Updates
 
+  - card: vpn
+    title: VPN & Tailscale Monitor

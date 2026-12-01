@@ -47,7 +47,9 @@ window#waybar {
 
 #workspaces button.urgent,
 #system-info #temperature.critical,
-#system-info #battery.warning {
+#system-info #battery.warning,
+#system-info #disk.warning,
+#system-info #disk.critical {
   background: #E06C75;
   background: linear-gradient(180deg, #E06C75, #BE5046);
   color: white;

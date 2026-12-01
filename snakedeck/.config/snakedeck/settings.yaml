@@ -88,3 +88,4 @@ clock:
       type: stopwatch
       label: Gaming
       enabled: true
+  seconds_style: bar
