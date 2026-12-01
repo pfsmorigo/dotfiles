@@ -19,6 +19,8 @@
 			"temperature",
 			"battery",
 			"pulseaudio",
+			"bluetooth",
+			"custom/updates",
 			"custom/notification",
 			"tray",
 			"clock"
@@ -35,6 +37,20 @@
 		"tooltip-format-ethernet": "{ifname} ({ipaddr}) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
 		"tooltip-format-disconnected": "Disconnected",
 		"max-length": 50
+	},
+	"bluetooth": {
+		"format": "<span foreground='#61AFEF'></span>",
+		"format-off": "<span foreground='#7F848E'></span>",
+		"format-disabled": "<span foreground='#7F848E'></span>",
+		"format-no-controller": "",
+		"format-connected": "<span foreground='#61AFEF'></span> {num_connections}",
+		"format-connected-battery": "<span foreground='#61AFEF'></span> {num_connections} ({device_battery_percentage}%)",
+		"tooltip-format": "{controller_alias} ({controller_address})\nStatus: {status}",
+		"tooltip-format-connected": "{controller_alias} ({controller_address})\n\n{num_connections} connected:\n{device_enumerate}",
+		"tooltip-format-enumerate-connected": "• {device_alias} ({device_address})",
+		"tooltip-format-enumerate-connected-battery": "• {device_alias} — 🔋 {device_battery_percentage}%",
+		"on-click": "blueman-manager",
+		"on-click-right": "bash -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
 	},
 	"pulseaudio": {
 		"scroll-step": 5, // %, can be a float
@@ -122,6 +138,15 @@
 			"on-scroll-up": "shift_up",
 			"on-scroll-down": "shift_down"
 		}
+	},
+	"custom/updates": {
+		"format": "{}",
+		"return-type": "json",
+		"interval": 1800,
+		"signal": 8,
+		"exec": "~/.config/waybar/scripts/check_updates.sh",
+		"on-click": "kitty -e bash -c 'sudo apt update && sudo apt upgrade; pkill -RTMIN+8 waybar; read -n 1 -s -r -p \"Press any key to close...\"'",
+		"on-click-right": "pkill -RTMIN+8 waybar"
 	},
 	"custom/notification": {
 		"tooltip": false,

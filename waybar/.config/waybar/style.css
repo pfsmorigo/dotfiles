@@ -49,7 +49,8 @@ window#waybar {
 #system-info #temperature.critical,
 #system-info #battery.warning,
 #system-info #disk.warning,
-#system-info #disk.critical {
+#system-info #disk.critical,
+#system-info #custom-updates.security {
   background: #E06C75;
   background: linear-gradient(180deg, #E06C75, #BE5046);
   color: white;
