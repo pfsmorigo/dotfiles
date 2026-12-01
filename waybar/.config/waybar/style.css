@@ -28,6 +28,11 @@ window#waybar {
   padding: 0px 15px;
 }
 
+window#waybar.empty #window {
+  background: transparent;
+  box-shadow: none;
+}
+
 #custom-notification.notification,
 #custom-notification.dnd-notification {
   color: #E06C75;
