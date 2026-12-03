@@ -254,6 +254,14 @@ vim.api.nvim_create_autocmd("BufNewFile", {
   end,
 })
 
+local uct = vim.env.UCT
+if uct then
+  local cve_vim = uct .. "/scripts/cve.vim"
+  if vim.fn.filereadable(cve_vim) == 1 then
+    vim.cmd.source(cve_vim)
+  end
+end
+
 -- =============================================================================
 -- 5. Plugin Manager Bootstrap (lazy.nvim)
 -- =============================================================================

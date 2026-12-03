@@ -33,6 +33,11 @@ set -gx XDG_DATA_HOME      "$HOME/.local/share"
 #    zoxide init fish | source
 #end
 
+# Ubuntu Security Engineering aliases (single consolidated function file, reno only)
+if test (uname -n | string replace -r '\..*' '') = reno
+    source ~/.config/fish/functions/ubuntu_seceng.fish
+end
+
 
 # ==============================================================================
 # INTERACTIVE-ONLY SETTINGS
