@@ -50,6 +50,10 @@ function uqt --wraps='cd ~/git-pulls/ubuntu-qa-tools' --description 'alias uqt c
     cd ~/git-pulls/ubuntu-qa-tools $argv
 end
 
+function vc --wraps='vim debian/changelog' --description 'alias vc vim debian/changelog'
+    vim debian/changelog $argv
+end
+
 function wi --wraps='workshop init dotfiles --sdks opencode --base ubuntu@26.04' --wraps='workshop init default --sdks opencode --base ubuntu@26.04' --description 'alias wi workshop init default --sdks opencode --base ubuntu@26.04'
     workshop init default --sdks opencode --base ubuntu@26.04 $argv
 end
@@ -66,10 +70,11 @@ end
 for release in $releases
     set -l func_name (string replace -a '/' '_' $release)
     function $func_name --inherit-variable release --description "Jump to $release build directory"
+        set -l dir_name (string replace -a '/' '_' $release)
         set -l dir $PWD
         while test "$dir" != "/"
-            if test -e "$dir/$release"
-                set -l matches $dir/$release/(basename $dir)-*
+            if test -e "$dir/$dir_name"
+                set -l matches $dir/$dir_name/(basename $dir)-*
                 if test (count $matches) -gt 0
                     cd $matches
                     return 0
