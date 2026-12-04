@@ -1,0 +1,15 @@
+/* Default fallback - Cyan / Mint */
+* {
+    highlight:                   bold #33ccff;
+    border-color:                #33ccffee;
+    scrollbar-handle:            #33ccff;
+
+    selected-normal-background:  #33ccffee;
+    selected-normal-foreground:  #1e222a;
+
+    active-background:           rgba(0, 255, 153, 0.20);
+    active-foreground:           #00ff99;
+    alternate-active-foreground: #00ff99;
+    selected-active-background:  #00ff99ee;
+    selected-active-foreground:  #1e222a;
+}

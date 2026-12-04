@@ -11,9 +11,6 @@ deck:
     mode: graph
     command: ls -la ~/Downloads | wc -l
 
-  - card: time
-    title: Time & Clock
-
   - card: custom
     title: Custom Button & Graph
 
@@ -38,4 +35,5 @@ deck:
     title: System Package Updates
 
   - card: vpn
-    title: VPN & Tailscale Monitor
+
+  - card: calendar

@@ -1,0 +1,15 @@
+/* Oslo - Nordic Violet / Blue */
+* {
+    highlight:                   bold #bb9af7;
+    border-color:                #bb9af7ee;
+    scrollbar-handle:            #bb9af7;
+
+    selected-normal-background:  #bb9af7ee;
+    selected-normal-foreground:  #1e222a;
+
+    active-background:           rgba(122, 162, 247, 0.20);
+    active-foreground:           #7aa2f7;
+    alternate-active-foreground: #7aa2f7;
+    selected-active-background:  #7aa2f7ee;
+    selected-active-foreground:  #1e222a;
+}

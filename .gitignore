@@ -8,6 +8,7 @@ gtk/.config/gtk-3.0/bookmarks
 hyprland/.config/hypr/host.conf
 hyprland/.config/hypr/hyprpaper.conf
 nvim/.config/nvim/lazy-lock.json
+rofi/.config/rofi/host.rasi
 vim/.vim/.netrwhist
 vim/.vim/autoload/plug.vim.old
 vim/.vim/black/

@@ -1,0 +1,15 @@
+/* Rome - Emerald / Forest Green */
+* {
+    highlight:                   bold #73daca;
+    border-color:                #73dacaee;
+    scrollbar-handle:            #73daca;
+
+    selected-normal-background:  #73dacaee;
+    selected-normal-foreground:  #1e222a;
+
+    active-background:           rgba(158, 206, 106, 0.20);
+    active-foreground:           #9ece6a;
+    alternate-active-foreground: #9ece6a;
+    selected-active-background:  #9ece6aee;
+    selected-active-foreground:  #1e222a;
+}

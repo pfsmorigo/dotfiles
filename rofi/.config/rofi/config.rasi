@@ -17,7 +17,7 @@ configuration {
     foreground:                  #abb2bf;
     highlight:                   bold #33ccff;
 
-    /* Hyprland cyan accent */
+    /* Default accent (overridden per-host via host.rasi) */
     border-color:                #33ccffee;
     separatorcolor:              rgba(89, 89, 89, 0.40);
     scrollbar-handle:            #33ccff;
@@ -184,3 +184,6 @@ element-text, element-icon {
     background-color: transparent;
     text-color:       inherit;
 }
+
+/* Machine-specific theme overrides (managed by apply_host_theme.sh) */
+@import "host.rasi"

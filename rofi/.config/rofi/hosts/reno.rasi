@@ -1,0 +1,15 @@
+/* Reno - Yaru Orange / Aubergine */
+* {
+    highlight:                   bold #dd4814;
+    border-color:                #dd4814ee;
+    scrollbar-handle:            #dd4814;
+
+    selected-normal-background:  #dd4814ee;
+    selected-normal-foreground:  #ffffff;
+
+    active-background:           rgba(119, 33, 111, 0.30);
+    active-foreground:           #c77dba;
+    alternate-active-foreground: #c77dba;
+    selected-active-background:  #77216fee;
+    selected-active-foreground:  #ffffff;
+}
