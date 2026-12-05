@@ -234,7 +234,7 @@ Some packages target system-wide paths (`/etc/` or `/usr/share/`) and include Ma
 
 - **Per-Host Hyprland, Waybar & Rofi Color Themes**:
   Hyprland active window borders (`col.active_border`), Waybar active workspace buttons (`#workspaces button.active`), and Rofi accent colors (`border-color`, highlights, scrollbar, selected/active entries) automatically match the host color identity via `$(hostname -s)`:
-  - Configuration files are maintained under `hyprland/.config/hypr/hosts/<hostname>.conf`, `waybar/.config/waybar/hosts/<hostname>.css`, and `rofi/.config/rofi/hosts/<hostname>.rasi` for `pisa` (Cyan/Mint), `reno` (Yaru Orange/Aubergine), `oslo` (Nordic Violet/Blue), and `rome` (Emerald/Green), with `default` fallback.
+  - Configuration files are maintained under `hyprland/.config/hypr/hosts/<hostname>.conf`, `waybar/.config/waybar/hosts/<hostname>.css`, and `rofi/.config/rofi/hosts/<hostname>.rasi` for `pisa` (Cyan/Mint, plus `AQ_DRM_DEVICES` multi-GPU routing with Intel iGPU primary and NVIDIA dGPU secondary), `reno` (Yaru Orange/Aubergine), `oslo` (Nordic Violet/Blue), and `rome` (Emerald/Green), with `default` fallback.
   - Sourced natively via `source = ~/.config/hypr/host.conf` in `hyprland.conf`, `@import "host.css";` in `waybar/style.css`, and `@import "host.rasi"` in `rofi/config.rasi`.
   - The startup script `~/.config/hypr/scripts/apply_host_theme.sh` runs automatically on session launch (`exec-once`) to symlink `host.conf`, `host.css`, and `host.rasi` to the detected host and apply styling live.
 
