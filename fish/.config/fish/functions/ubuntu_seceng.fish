@@ -54,6 +54,10 @@ function vc --wraps='vim debian/changelog' --description 'alias vc vim debian/ch
     vim debian/changelog $argv
 end
 
+function vd --wraps='vim ../source/*.debdiff' --description 'alias vd vim ../source/*.debdiff'
+    vim ../source/*.debdiff $argv
+end
+
 function wi --wraps='workshop init dotfiles --sdks opencode --base ubuntu@26.04' --wraps='workshop init default --sdks opencode --base ubuntu@26.04' --description 'alias wi workshop init default --sdks opencode --base ubuntu@26.04'
     workshop init default --sdks opencode --base ubuntu@26.04 $argv
 end

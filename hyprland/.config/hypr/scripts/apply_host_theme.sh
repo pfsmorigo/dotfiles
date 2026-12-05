@@ -28,7 +28,14 @@ ROFI_HOST="$HOST"
 if [ ! -f "$ROFI_DIR/hosts/${ROFI_HOST}.rasi" ]; then
     ROFI_HOST="default"
 fi
-ln -snf "hosts/${ROFI_HOST}.rasi" "$ROFI_DIR/host.rasi"
+if [ -f "$ROFI_DIR/hosts/${ROFI_HOST}.rasi" ]; then
+    ln -snf "hosts/${ROFI_HOST}.rasi" "$ROFI_DIR/host.rasi"
+else
+    # No host palette deployed yet; remove any stale symlink so rofi
+    # falls back to the base palette in config.rasi without a dangling
+    # import.
+    rm -f "$ROFI_DIR/host.rasi"
+fi
 
 # 4. Apply live if Hyprland is currently running
 if [ -f "$HYPR_DIR/hosts/${HOST}.conf" ]; then

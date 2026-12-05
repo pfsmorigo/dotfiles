@@ -19,6 +19,8 @@
 		"orientation": "horizontal", // Options: "horizontal", "vertical", "orthogonal", "inherit"
 		"modules": [
 			"load",
+			"memory",
+			"memory#swap",
 			"disk",
 			"network",
 			"temperature",
@@ -34,10 +36,10 @@
 	"network": {
 		"interval": 1,
 		"format": "{bandwidthDownBytes}",
-		"format-wifi": "📶 {bandwidthDownBytes}",
-		"format-ethernet": "🌐 {bandwidthDownBytes}",
+		"format-wifi": "🛜 {bandwidthDownBytes}",
+		"format-ethernet": "🔗 {bandwidthDownBytes}",
 		"format-disconnected": "🚫",
-		"format-alt": "🌐 {ipaddr} {bandwidthDownBytes}",
+		"format-alt": "🔗 {ipaddr} {bandwidthDownBytes}",
 		"tooltip-format": "{ifname} ({ipaddr}) via {gwaddr}",
 		"tooltip-format-wifi": "{ifname} ({ipaddr}) ({essid} {signalStrength}%) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
 		"tooltip-format-ethernet": "{ifname} ({ipaddr}) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
@@ -82,6 +84,18 @@
 		"format": "⚙️ {load1}",
 		"format-alt": "⚙️ {load1} {load5} {load15}",
 		"tooltip-format": "Load average: {load1} (1m) / {load5} (5m) / {load15} (15m)"
+	},
+	"memory": {
+		"interval": 3,
+		"format": "🧠 {percentage}%",
+		"format-alt": "🧠 {used} / {total}",
+		"tooltip-format": "RAM: {used} used of {total} ({percentage}%)"
+	},
+	"memory#swap": {
+		"interval": 3,
+		"format": "⇄ {swapPercentage}%",
+		"format-alt": "⇄ {swapUsed} / {swapTotal}",
+		"tooltip-format": "Swap: {swapUsed} used of {swapTotal} ({swapPercentage}%)"
 	},
 	"disk": {
 		"interval": 30,
@@ -159,13 +173,13 @@
 		"tooltip": false,
 		"format": "{icon}",
 		"format-icons": {
-			"notification": "🔔<span foreground='#E06C75'>•</span>",
+			"notification": "🔔",
 			"none": "🔔",
-			"dnd-notification": "🔕<span foreground='#E06C75'>•</span>",
+			"dnd-notification": "🔕",
 			"dnd-none": "🔕",
-			"inhibited-notification": "🔔<span foreground='#E06C75'>•</span>",
+			"inhibited-notification": "🔔",
 			"inhibited-none": "🔔",
-			"dnd-inhibited-notification": "🔕<span foreground='#E06C75'>•</span>",
+			"dnd-inhibited-notification": "🔕",
 			"dnd-inhibited-none": "🔕"
 		},
 		"return-type": "json",

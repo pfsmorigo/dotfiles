@@ -33,11 +33,6 @@ window#waybar.empty #window {
   box-shadow: none;
 }
 
-#custom-notification.notification,
-#custom-notification.dnd-notification {
-  color: #E06C75;
-}
-
 #workspaces button:hover,
 #window:hover,
 #system-info .module:hover {
@@ -55,7 +50,11 @@ window#waybar.empty #window {
 #system-info #battery.warning,
 #system-info #disk.warning,
 #system-info #disk.critical,
-#system-info #custom-updates.security {
+#system-info #custom-updates.security,
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
   background: #E06C75;
   background: linear-gradient(180deg, #E06C75, #BE5046);
   color: white;
