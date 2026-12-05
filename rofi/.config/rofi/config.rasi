@@ -2,7 +2,7 @@ configuration {
 	font: "Ubuntu 12";
 	columns: 1;
 	terminal: "kitty";
-	ssh-command: "kitty -e ssh {host}";
+	ssh-command: "kitty --single-instance -e ssh {host}";
 	sidebar-mode: true;
 	modi: "combi,drun,run,ssh";
 	combi-modi: "drun,run";
