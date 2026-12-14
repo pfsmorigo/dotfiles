@@ -51,8 +51,8 @@ configuration {
 
 window {
     transparency:     "real";
-    width:            750px;
-    height:           650px;
+    width:            calc( 60% min 750px );
+    height:           calc( 60% min 650px );
     background-color: @background;
     border:           3px;
     border-radius:    10px;

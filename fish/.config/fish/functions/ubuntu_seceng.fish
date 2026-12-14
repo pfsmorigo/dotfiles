@@ -10,6 +10,36 @@ function fv --description 'Edit CVEs'
     $UCT/scripts/check-syntax $FILES
 end
 
+function ov --description 'Overview of releases: version, patches and CVEs'
+    set -l project_dir (pwd | cut -d'/' -f1-8)
+    set -l project (basename $project_dir)
+    cd $project_dir; or return 1
+    set -l list
+    for release in (seceng_releases)
+        set -l dir_name (string replace -a '/' '_' $release)
+        test -d $dir_name; or continue
+        test $dir_name = patches; and continue
+        set -l pkg_dir (find $dir_name -maxdepth 1 -name "$project*" -type d)
+        if not set -q pkg_dir[1]
+            continue
+        end
+        set -l pkg_version (head -1 "$pkg_dir[1]/debian/changelog" | awk -F'[()]' '{print $2}')
+        set -l patches
+        set -l patches_dir $dir_name/$project-*/debian/patches
+        if test (count $patches_dir) = 1; and test -d "$patches_dir[1]"
+            set patches (find "$patches_dir[1]" -name '*.patch' | grep -v '.pc$')
+        end
+        set -l count 0
+        set -l cves 0
+        if set -q patches[1]
+            set count (count $patches)
+            set cves (count (string match -r -- CVE $patches))
+        end
+        set list $list "$pkg_version $dir_name $count $cves"
+    end
+    printf '%s\n' $list | sort -V | column -t
+end
+
 function qd --wraps='quilt diff' --description 'alias qd quilt diff'
     quilt diff $argv
 end
@@ -28,6 +58,11 @@ end
 
 function qs --wraps='quilt series' --description 'alias qs quilt series'
     quilt series $argv
+end
+
+function seceng_releases --description 'List active Ubuntu releases, including ESM pockets'
+    set -q UCT; and test -f "$UCT/scripts/cve_lib.py"; or return 1
+    PYTHONPATH=$UCT/scripts python3 -c 'import cve_lib; print("\n".join(cve_lib.release_sort(list(set(cve_lib.active_ubuntu_releases + cve_lib.active_esm_releases + cve_lib.get_active_releases_with_esm() + [cve_lib.devel_release])))))'
 end
 
 function ubf --wraps='umt build --force' --description 'alias ubf umt build --force'
@@ -58,20 +93,15 @@ function vd --wraps='vim ../source/*.debdiff' --description 'alias vd vim ../sou
     vim ../source/*.debdiff $argv
 end
 
-function wi --wraps='workshop init dotfiles --sdks opencode --base ubuntu@26.04' --wraps='workshop init default --sdks opencode --base ubuntu@26.04' --description 'alias wi workshop init default --sdks opencode --base ubuntu@26.04'
-    workshop init default --sdks opencode --base ubuntu@26.04 $argv
+function wi --wraps='workshop init dotfiles --sdks opencode,codex --base ubuntu@26.04' --description 'alias wi workshop init (basename $PWD) --sdks opencode,codex --base ubuntu@26.04'
+    workshop init (basename $PWD) --sdks opencode,codex --base ubuntu@26.04 $argv
 end
 
 function yabs --wraps='cd ~/git-pulls/yabs' --description 'alias yabs cd ~/git-pulls/yabs'
     cd ~/git-pulls/yabs $argv
 end
 
-set -l releases
-if set -q UCT; and test -f "$UCT/scripts/cve_lib.py"
-    set releases (PYTHONPATH=$UCT/scripts python3 -c 'import cve_lib; print("\n".join(dict.fromkeys(list(cve_lib.active_esm_releases) + [cve_lib.release_progenitor(r) for r in cve_lib.active_esm_releases] + [cve_lib.devel_release])))')
-end
-
-for release in $releases
+for release in (seceng_releases)
     set -l func_name (string replace -a '/' '_' $release)
     function $func_name --inherit-variable release --description "Jump to $release build directory"
         set -l dir_name (string replace -a '/' '_' $release)

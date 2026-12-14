@@ -1,0 +1,6 @@
+name: dotfiles
+base: ubuntu@26.04
+sdks:
+  - name: opencode
+actions:
+  opencode: opencode "$@"

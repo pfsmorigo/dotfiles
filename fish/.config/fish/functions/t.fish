@@ -1,3 +1,20 @@
+function __t_start_dir -a session_name
+    # Directory where the session was originally created, recorded in @start_dir
+    set -l start_dir (tmux show-options -t "$session_name" -v @start_dir 2>/dev/null)
+
+    # Fallback for sessions created before @start_dir was tracked: the session's own start directory
+    if test -z "$start_dir"
+        set start_dir (tmux display-message -p -t "$session_name" '#{session_path}' 2>/dev/null)
+    end
+
+    # Last resort: current directory
+    if test -z "$start_dir"
+        set start_dir (pwd)
+    end
+
+    echo "$start_dir"
+end
+
 function __t_connect -a group_name
     # Use current folder name if argument is "."
     if test "$group_name" = "."
@@ -20,15 +37,18 @@ function __t_connect -a group_name
 
         if test "$attached_count" -gt 0
             # Spawn a grouped session with a unique ID so terminals share windows but have independent views
+            # Anchor it to the directory where the group was created, not where this client is joining from
+            set -l start_dir (__t_start_dir "$group_name")
             set -l client_id (random)
-            tmux new-session -t "$group_name" -s "$group_name-$client_id" \; set-option destroy-unattached on
+            tmux new-session -t "$group_name" -s "$group_name-$client_id" -c "$start_dir" \; set-option destroy-unattached on \; set-option @start_dir "$start_dir"
         else
             # No other client attached: attach directly to the existing session/group
             tmux attach-session -t "$group_name"
         end
     else
-        # Create a fresh anchor session with the group name
-        tmux new-session -s "$group_name"
+        # Create a fresh anchor session with the group name, rooted at the current directory
+        set -l start_dir (pwd)
+        tmux new-session -s "$group_name" -c "$start_dir" \; set-option @start_dir "$start_dir"
     end
 end
 

@@ -75,3 +75,7 @@ if status is-interactive
 	# Tells GPG which terminal to use for passphrase prompts
 	set -gx GPG_TTY (tty)
 end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/paulo.smorigo@canonical.com/.local/bin" $PATH

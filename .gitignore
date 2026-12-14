@@ -1,4 +1,5 @@
 *.swp
+.workshop.lock
 commit_message.txt
 fish/.config/fish/fish_variables
 fish/.config/fish/fishd.*
