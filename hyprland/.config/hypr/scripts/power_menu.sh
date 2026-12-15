@@ -53,7 +53,14 @@ reload_desktop() {
     if [ -x "$HOME/.config/hypr/scripts/apply_host_theme.sh" ]; then
         "$HOME/.config/hypr/scripts/apply_host_theme.sh"
     fi
-    if pgrep -x waybar >/dev/null 2>&1; then
+    # Restart waybar through the monitor-aware launcher, which supervises it
+    # and revives it with the layout matching the active monitors
+    if pgrep -f 'waybar/scripts/launch\.sh' >/dev/null 2>&1; then
+        pkill -x waybar 2>/dev/null || true
+    elif [ -x "$HOME/.config/waybar/scripts/launch.sh" ]; then
+        pkill -x waybar 2>/dev/null || true
+        nohup "$HOME/.config/waybar/scripts/launch.sh" >/dev/null 2>&1 &
+    elif pgrep -x waybar >/dev/null 2>&1; then
         pkill -SIGUSR2 waybar
     else
         nohup waybar >/dev/null 2>&1 &

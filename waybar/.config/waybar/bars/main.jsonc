@@ -1,0 +1,208 @@
+// ~/.config/waybar/bars/main.jsonc
+// Shared full system-info bar, included by ../config.jsonc (laptop display)
+// and ../config-single.jsonc (single-screen setups). The including bar
+// selects the output; everything else lives here.
+{
+	"layer": "top",
+	"exclusive": false,
+	"modules-left": [
+		"hyprland/workspaces",
+		"hyprland/submap"
+	],
+	"modules-center": [
+		"hyprland/window"
+	],
+	"modules-right": [
+		"group/system-info"
+	],
+	"hyprland/window": {
+		"max-length": 60,
+		"separate-outputs": true
+	},
+	"group/system-info": {
+		"orientation": "horizontal", // Options: "horizontal", "vertical", "orthogonal", "inherit"
+		"modules": [
+			"load",
+			"memory",
+			"memory#swap",
+			"disk",
+			"network",
+			"temperature",
+			"battery",
+			"pulseaudio",
+			"custom/updates",
+			"custom/vms",
+			"custom/notification",
+			"tray",
+			"clock"
+		]
+	},
+	"network": {
+		"interval": 1,
+		"format": "{bandwidthDownBytes}",
+		"format-wifi": "🛜 {bandwidthDownBytes}",
+		"format-ethernet": "🔗 {bandwidthDownBytes}",
+		"format-disconnected": "🚫",
+		"format-alt": "🔗 {ipaddr} {bandwidthDownBytes}",
+		"tooltip-format": "{ifname} ({ipaddr}) via {gwaddr}",
+		"tooltip-format-wifi": "{ifname} ({ipaddr}) ({essid} {signalStrength}%) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
+		"tooltip-format-ethernet": "{ifname} ({ipaddr}) via {gwaddr}\n⬇️ {bandwidthDownBytes} ⬆️ {bandwidthUpBytes}",
+		"tooltip-format-disconnected": "Disconnected",
+		"max-length": 50
+	},
+	"pulseaudio": {
+		"scroll-step": 5, // %, can be a float
+		"format": "{icon} {volume}%",
+		"format-bluetooth": "{icon}🔵 {volume}% ",
+		"format-bluetooth-muted": "{icon}🔵 🔇",
+		"format-muted": "🔇",
+		"format-source": "🎙️",
+		"format-source-muted": "🔇",
+		"format-icons": {
+			"headphone": "🎧",
+			"hands-free": "🎧",
+			"headset": "🎧",
+			"phone": "📱",
+			"portable": "📱",
+			"car": "🚗",
+			"default": ["🔈", "🔉", "🔊"]
+		},
+		"on-click": "pavucontrol"
+	},
+	"load": {
+		"interval": 1,
+		"format": "⚙️ {load1}",
+		"format-alt": "⚙️ {load1} {load5} {load15}",
+		"tooltip-format": "Load average: {load1} (1m) / {load5} (5m) / {load15} (15m)"
+	},
+	"memory": {
+		"interval": 3,
+		"format": "🧠 {percentage}%",
+		"format-alt": "🧠 {used} / {total}",
+		"tooltip-format": "RAM: {used} used of {total} ({percentage}%)"
+	},
+	"memory#swap": {
+		"interval": 3,
+		"format": "⇄ {swapPercentage}%",
+		"format-alt": "⇄ {swapUsed} / {swapTotal}",
+		"tooltip-format": "Swap: {swapUsed} used of {swapTotal} ({swapPercentage}%)"
+	},
+	"disk": {
+		"interval": 30,
+		"path": "/",
+		"format": "🗄️ {free}",
+		"format-alt": "🗄️ {free} ({percentage_free}%)",
+		"tooltip-format": "{path}: {free} free ({percentage_free}%)\n{used} used of {total} ({percentage_used}%)",
+		"states": {
+			"warning": 85,
+			"critical": 95
+		}
+	},
+	"temperature": {
+		// "thermal-zone": 0,
+		// "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
+		"critical-threshold": 80,
+		"interval": 2,
+		"format": "{icon} {temperatureC}°C",
+		"format-critical": "🔥 {temperatureC}°C",
+		"format-icons": ["❄️", "🌡️", "🌡️", "🌡️", "🔥"]
+	},
+	"battery": {
+		"interval": 5,
+		"states": {
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": "{icon} {capacity}%",
+		"format-plugged": "{icon} {capacity}%",
+		"format-icons": {
+			"discharging": ["🪫", "🪫", "🔋", "🔋", "🔋"],
+			"charging": ["⚡"],
+			"plugged": ["🔌"],
+			"full": ["🔌"],
+			"unknown": ["⚡"]
+		},
+		"format-time": "{H}h {M}m",
+		"tooltip-format": "{capacity}% ({time})"
+	},
+	"clock": {
+		"format": "{:%H:%M}",
+		"format-alt": "{:%c}",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode"          : "month",
+			"mode-mon-col"  : 3,
+			"weeks-pos"     : "right",
+			"on-scroll"     : 1,
+			"format": {
+				"months":     "<span color='#ffead3'><b>{}</b></span>",
+				"days":       "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+				"weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+				"today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		},
+		"actions": {
+			"on-click-right": "mode",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		}
+	},
+	"custom/updates": {
+		"format": "{}",
+		"return-type": "json",
+		"hide-empty-text": true,
+		"interval": 1800,
+		"signal": 8,
+		"exec": "~/.config/waybar/scripts/check_updates.sh",
+		"on-click": "kitty --single-instance -e bash -c 'sudo apt update && sudo apt upgrade; pkill -RTMIN+8 waybar; read -n 1 -s -r -p \"Press any key to close...\"'",
+		"on-click-right": "pkill -RTMIN+8 waybar"
+	},
+	"custom/vms": {
+		"format": "{}",
+		"return-type": "json",
+		"hide-empty-text": true,
+		"interval": 10,
+		"signal": 9,
+		"exec": "~/.config/waybar/scripts/vms.sh",
+		"on-click": "~/.config/waybar/scripts/vms.sh --toggle",
+		"on-click-right": "virt-manager"
+	},
+	"custom/notification": {
+		"tooltip": false,
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "🔔",
+			"none": "🔔",
+			"dnd-notification": "🔕",
+			"dnd-none": "🔕",
+			"inhibited-notification": "🔔",
+			"inhibited-none": "🔔",
+			"dnd-inhibited-notification": "🔕",
+			"dnd-inhibited-none": "🔕"
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "sleep 0.1 && swaync-client -t -sw",
+		"on-click-right": "sleep 0.1 && swaync-client -d -sw",
+		"escape": false
+	},
+	"tray": {
+		"icon-size": 16,
+		"spacing": 5,
+		"icons": {
+			"blueman": "bluetooth",
+			"TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png",
+			"spotify": false
+		},
+		"orders": {
+			"steam": 1,
+			"Steam": 1,
+			"solar": 97,
+			"Deskflow": 98,
+			"nm-applet": 99
+		}
+	}
+}

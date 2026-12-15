@@ -1,0 +1,12 @@
+// ~/.config/waybar/config-single.jsonc
+// Single-screen layout: the full system-info bar on every output except
+// eDP-1. Selected by scripts/launch.sh when only one screen is in use, e.g.
+// reno with the laptop lid closed on the external display, or single-screen
+// hosts; the bar contents live in bars/main.jsonc.
+[
+	{
+		"name": "main",
+		"output": "!eDP-1",
+		"include": ["~/.config/waybar/bars/main.jsonc"]
+	}
+]
