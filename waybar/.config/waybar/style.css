@@ -1,4 +1,9 @@
-* {
+/* label and button label are matched as well, since GTK theme label rules
+   out-specify a lone * selector and module texts (clock, workspace names,
+   window title, etc.) would otherwise render with the theme font */
+*,
+label,
+button label {
   font-family: "Ubuntu Sans", "Noto Color Emoji", "PowerlineSymbols";
   font-size: 12px;
   font-weight: bold;
@@ -23,7 +28,6 @@ window#waybar {
   border-width: 0px;
   box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
 }
-
 #window {
   background: rgba(200, 200, 200, 0.1);
   padding: 0px 15px;
