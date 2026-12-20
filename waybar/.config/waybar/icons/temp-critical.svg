@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Thermometer shell -->
+  <path d="M 5.7 2.8 A 1.8 1.8 0 0 1 9.3 2.8 L 9.3 8.93 A 3.3 3.3 0 1 1 5.7 8.93 Z"
+        fill="#1E222A" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Alert rays (high contrast on critical red pill) -->
+  <line x1="11.3" y1="2.8" x2="13.2" y2="1.9" stroke="#FFE066" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="11.4" y1="5.4" x2="13.5" y2="5.4" stroke="#FFE066" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="11.3" y1="8.0" x2="13.2" y2="8.9" stroke="#FFE066" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Mercury: critical (>= 80°C) -->
+  <rect x="6.5" y="2.1" width="2.0" height="9.6" rx="1" fill="#FFE066"/>
+  <circle cx="7.5" cy="11.7" r="2.2" fill="#FFE066"/>
+</svg>

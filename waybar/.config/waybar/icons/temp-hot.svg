@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Thermometer shell -->
+  <path d="M 5.7 2.8 A 1.8 1.8 0 0 1 9.3 2.8 L 9.3 8.93 A 3.3 3.3 0 1 1 5.7 8.93 Z"
+        fill="#1E222A" stroke="#F0F4F8" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Scale ticks -->
+  <line x1="11.2" y1="3.5" x2="12.8" y2="3.5" stroke="#D8DEE9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+  <line x1="11.2" y1="5.6" x2="12.4" y2="5.6" stroke="#D8DEE9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+  <line x1="11.2" y1="7.7" x2="12.8" y2="7.7" stroke="#D8DEE9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+  <!-- Mercury: hot (70-79°C) -->
+  <rect x="6.5" y="3.4" width="2.0" height="8.3" rx="1" fill="#FB923C"/>
+  <circle cx="7.5" cy="11.7" r="2.2" fill="#FB923C"/>
+</svg>

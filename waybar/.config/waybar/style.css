@@ -52,7 +52,6 @@ window#waybar.empty #window {
 }
 
 #workspaces button.urgent,
-#system-info #temperature.critical,
 #system-info #battery.warning,
 #system-info #disk.warning,
 #system-info #disk.critical,
@@ -82,6 +81,50 @@ window#waybar.empty #window {
 #system-info #custom-vms:hover {
   background: #7CBDF2;
   background: linear-gradient(180deg, #7CBDF2, #5A8AE0);
+}
+
+#system-info #custom-temperature {
+  background-color: rgba(88, 88, 88, 0.5);
+  background-image: url("icons/temp-cool.svg");
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: center;
+  min-width: 16px;
+}
+
+#system-info #custom-temperature.cold {
+  background-image: url("icons/temp-cold.svg");
+}
+
+#system-info #custom-temperature.cool {
+  background-image: url("icons/temp-cool.svg");
+}
+
+#system-info #custom-temperature.warm {
+  background-image: url("icons/temp-warm.svg");
+}
+
+#system-info #custom-temperature.hot {
+  background-image: url("icons/temp-hot.svg");
+}
+
+#system-info #custom-temperature.critical {
+  background-color: #D15E5E;
+  background-image: url("icons/temp-critical.svg");
+  color: white;
+}
+
+#system-info #custom-temperature:hover {
+  background-color: gray;
+}
+
+#system-info #custom-temperature.critical:hover {
+  background-color: #BE5046;
+}
+
+#system-info #custom-temperature.expanded {
+  background-position: 7px center;
+  padding-left: 26px;
 }
 
 @keyframes blink {
