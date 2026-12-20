@@ -1,10 +1,7 @@
 # Snake Deck Configuration
 deck:
-  - card: time
 
   - card: recent_window
-
-  - card: back
 
   - card: custom
     title: Downloads
@@ -37,3 +34,11 @@ deck:
   - card: vpn
 
   - card: calendar
+
+  - card: obs
+
+  - card: bluetooth
+
+  - card: disk_health
+
+  - card: openwrt
