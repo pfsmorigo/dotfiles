@@ -29,7 +29,8 @@
 			"network",
 			"custom/temperature",
 			"battery",
-			"pulseaudio",
+			"custom/volume-out",
+			"custom/volume-in",
 			"custom/updates",
 			"custom/vms",
 			"custom/notification",
@@ -50,24 +51,29 @@
 		"tooltip-format-disconnected": "Disconnected",
 		"max-length": 50
 	},
-	"pulseaudio": {
-		"scroll-step": 5, // %, can be a float
-		"format": "{icon} {volume}% {format_source}",
-		"format-bluetooth": "{icon}🔵 {volume}% {format_source}",
-		"format-bluetooth-muted": "{icon}🔵 🔇 {format_source}",
-		"format-muted": "🔇 {format_source}",
-		"format-source": "🎙️ {volume}%",
-		"format-source-muted": "🎙️🔇",
-		"format-icons": {
-			"headphone": "🎧",
-			"hands-free": "🎧",
-			"headset": "🎧",
-			"phone": "📱",
-			"portable": "📱",
-			"car": "🚗",
-			"default": ["🔈", "🔉", "🔊"]
-		},
-		"on-click": "pavucontrol"
+	"custom/volume-out": {
+		"format": "{}",
+		"return-type": "json",
+		"interval": 1,
+		"signal": 11,
+		"exec": "~/.config/waybar/scripts/volume.sh out",
+		"on-click": "~/.config/waybar/scripts/volume.sh out --toggle",
+		"on-click-middle": "~/.config/waybar/scripts/volume.sh out --mute",
+		"on-click-right": "pavucontrol",
+		"on-scroll-up": "~/.config/waybar/scripts/volume.sh out --up",
+		"on-scroll-down": "~/.config/waybar/scripts/volume.sh out --down"
+	},
+	"custom/volume-in": {
+		"format": "{}",
+		"return-type": "json",
+		"interval": 1,
+		"signal": 12,
+		"exec": "~/.config/waybar/scripts/volume.sh in",
+		"on-click": "~/.config/waybar/scripts/volume.sh in --toggle",
+		"on-click-middle": "~/.config/waybar/scripts/volume.sh in --mute",
+		"on-click-right": "pavucontrol",
+		"on-scroll-up": "~/.config/waybar/scripts/volume.sh in --up",
+		"on-scroll-down": "~/.config/waybar/scripts/volume.sh in --down"
 	},
 	"load": {
 		"interval": 1,

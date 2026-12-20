@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Speaker body (muted) -->
+  <path d="M 1.8 6.0 L 4.4 6.0 L 7.8 3.0 L 7.8 13.0 L 4.4 10.0 L 1.8 10.0 Z"
+        fill="#1E222A" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Mute cross -->
+  <line x1="10.2" y1="5.8" x2="14.2" y2="10.2" stroke="#F87171" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="14.2" y1="5.8" x2="10.2" y2="10.2" stroke="#F87171" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

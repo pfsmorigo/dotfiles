@@ -83,13 +83,18 @@ window#waybar.empty #window {
   background: linear-gradient(180deg, #7CBDF2, #5A8AE0);
 }
 
-#system-info #custom-temperature {
+#system-info #custom-temperature,
+#system-info #custom-volume-out,
+#system-info #custom-volume-in {
   background-color: rgba(88, 88, 88, 0.5);
-  background-image: url("icons/temp-cool.svg");
   background-repeat: no-repeat;
   background-size: 16px 16px;
   background-position: center;
   min-width: 16px;
+}
+
+#system-info #custom-temperature {
+  background-image: url("icons/temp-cool.svg");
 }
 
 #system-info #custom-temperature.cold {
@@ -114,7 +119,57 @@ window#waybar.empty #window {
   color: white;
 }
 
-#system-info #custom-temperature:hover {
+#system-info #custom-volume-out {
+  background-image: url("icons/vol-out-medium.svg");
+}
+
+#system-info #custom-volume-out.muted {
+  background-image: url("icons/vol-out-muted.svg");
+}
+
+#system-info #custom-volume-out.low {
+  background-image: url("icons/vol-out-low.svg");
+}
+
+#system-info #custom-volume-out.medium {
+  background-image: url("icons/vol-out-medium.svg");
+}
+
+#system-info #custom-volume-out.high {
+  background-image: url("icons/vol-out-high.svg");
+}
+
+#system-info #custom-volume-out.over {
+  background-image: url("icons/vol-out-over.svg");
+}
+
+#system-info #custom-volume-in {
+  background-image: url("icons/vol-in-medium.svg");
+}
+
+#system-info #custom-volume-in.muted {
+  background-image: url("icons/vol-in-muted.svg");
+}
+
+#system-info #custom-volume-in.low {
+  background-image: url("icons/vol-in-low.svg");
+}
+
+#system-info #custom-volume-in.medium {
+  background-image: url("icons/vol-in-medium.svg");
+}
+
+#system-info #custom-volume-in.high {
+  background-image: url("icons/vol-in-high.svg");
+}
+
+#system-info #custom-volume-in.over {
+  background-image: url("icons/vol-in-over.svg");
+}
+
+#system-info #custom-temperature:hover,
+#system-info #custom-volume-out:hover,
+#system-info #custom-volume-in:hover {
   background-color: gray;
 }
 
@@ -122,7 +177,9 @@ window#waybar.empty #window {
   background-color: #BE5046;
 }
 
-#system-info #custom-temperature.expanded {
+#system-info #custom-temperature.expanded,
+#system-info #custom-volume-out.expanded,
+#system-info #custom-volume-in.expanded {
   background-position: 7px center;
   padding-left: 26px;
 }
