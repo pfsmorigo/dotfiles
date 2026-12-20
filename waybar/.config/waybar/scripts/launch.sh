@@ -3,11 +3,11 @@
 # Monitor-aware waybar launcher for Hyprland.
 #
 # Layout selection:
-# - One screen in use (laptop lid closed on an external display, or
-#   single-screen hosts): full bar on every output except eDP-1
+# - The only screen in use is not eDP-1 (laptop lid closed on an external
+#   display, single-screen hosts): full bar on every output except eDP-1
 #   (config-single.jsonc)
-# - Otherwise: full bar on eDP-1 plus the slim bar on the external display
-#   (config.jsonc)
+# - Otherwise (eDP-1 in use, alone or with external displays): full bar on
+#   eDP-1 plus the slim bar on the external display (config.jsonc)
 #
 # Stays running for the whole session and restarts waybar whenever the active
 # monitors change, so docking/undocking or opening/closing the lid switches
@@ -38,7 +38,7 @@ lid_closed() {
 }
 
 select_config() {
-    local monitors visible
+    local monitors visible count
     monitors="$(active_monitors)"
     [ -n "$monitors" ] || return 1
 
@@ -50,7 +50,12 @@ select_config() {
         visible="$monitors"
     fi
 
-    if [ "$(printf '%s\n' "$visible" | grep -c .)" -eq 1 ]; then
+    # Only one screen in use and it is not the laptop panel (lid closed on an
+    # external display, single-screen hosts): full bar on every output except
+    # eDP-1. Otherwise eDP-1 is in use, alone or with external displays, so
+    # run the laptop bar (plus the slim external bar when present).
+    count="$(printf '%s\n' "$visible" | grep -c .)"
+    if [ "$count" -eq 1 ] && [ "$visible" != "$laptop_output" ]; then
         printf '%s\n' "$waybar_dir/config-single.jsonc"
     else
         printf '%s\n' "$waybar_dir/config.jsonc"
