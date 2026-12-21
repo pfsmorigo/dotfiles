@@ -52,9 +52,6 @@ window#waybar.empty #window {
 }
 
 #workspaces button.urgent,
-#system-info #battery.warning,
-#system-info #disk.warning,
-#system-info #disk.critical,
 #system-info #custom-updates.security,
 #custom-notification.notification,
 #custom-notification.dnd-notification,
@@ -65,9 +62,9 @@ window#waybar.empty #window {
   color: white;
 }
 
-#system-info #battery.critical {
-  background: #E5484D;
-  background: linear-gradient(180deg, #E5484D, #A0302F);
+#system-info #custom-battery.critical {
+  background-color: #E5484D;
+  background-image: url("icons/bat-critical.svg");
   color: white;
   animation: blink 1s steps(2, start) infinite;
 }
@@ -85,7 +82,12 @@ window#waybar.empty #window {
 
 #system-info #custom-temperature,
 #system-info #custom-volume-out,
-#system-info #custom-volume-in {
+#system-info #custom-volume-in,
+#system-info #custom-battery,
+#system-info #custom-load,
+#system-info #custom-memory,
+#system-info #custom-swap,
+#system-info #custom-disk {
   background-color: rgba(88, 88, 88, 0.5);
   background-repeat: no-repeat;
   background-size: 16px 16px;
@@ -167,19 +169,166 @@ window#waybar.empty #window {
   background-image: url("icons/vol-in-over.svg");
 }
 
+#system-info #custom-battery {
+  background-image: url("icons/bat-medium.svg");
+}
+
+#system-info #custom-battery.low {
+  background-color: #E06C75;
+  background-image: url("icons/bat-low.svg");
+  color: white;
+}
+
+#system-info #custom-battery.medium {
+  background-image: url("icons/bat-medium.svg");
+}
+
+#system-info #custom-battery.high {
+  background-image: url("icons/bat-high.svg");
+}
+
+#system-info #custom-battery.full {
+  background-image: url("icons/bat-full.svg");
+}
+
+#system-info #custom-battery.charging {
+  background-image: url("icons/bat-charging.svg");
+}
+
+#system-info #custom-load {
+  background-image: url("icons/load-low.svg");
+}
+
+#system-info #custom-load.idle {
+  background-image: url("icons/load-idle.svg");
+}
+
+#system-info #custom-load.low {
+  background-image: url("icons/load-low.svg");
+}
+
+#system-info #custom-load.medium {
+  background-image: url("icons/load-medium.svg");
+}
+
+#system-info #custom-load.high {
+  background-image: url("icons/load-high.svg");
+}
+
+#system-info #custom-load.critical {
+  background-color: #D15E5E;
+  background-image: url("icons/load-critical.svg");
+  color: white;
+}
+
+#system-info #custom-memory {
+  background-image: url("icons/ram-low.svg");
+}
+
+#system-info #custom-memory.idle {
+  background-image: url("icons/ram-idle.svg");
+}
+
+#system-info #custom-memory.low {
+  background-image: url("icons/ram-low.svg");
+}
+
+#system-info #custom-memory.medium {
+  background-image: url("icons/ram-medium.svg");
+}
+
+#system-info #custom-memory.high {
+  background-image: url("icons/ram-high.svg");
+}
+
+#system-info #custom-memory.critical {
+  background-color: #D15E5E;
+  background-image: url("icons/ram-critical.svg");
+  color: white;
+}
+
+#system-info #custom-swap {
+  background-image: url("icons/swap-low.svg");
+}
+
+#system-info #custom-swap.idle {
+  background-image: url("icons/swap-idle.svg");
+}
+
+#system-info #custom-swap.low {
+  background-image: url("icons/swap-low.svg");
+}
+
+#system-info #custom-swap.medium {
+  background-image: url("icons/swap-medium.svg");
+}
+
+#system-info #custom-swap.high {
+  background-image: url("icons/swap-high.svg");
+}
+
+#system-info #custom-swap.critical {
+  background-color: #D15E5E;
+  background-image: url("icons/swap-critical.svg");
+  color: white;
+}
+
+#system-info #custom-disk {
+  background-image: url("icons/disk-low.svg");
+}
+
+#system-info #custom-disk.idle {
+  background-image: url("icons/disk-idle.svg");
+}
+
+#system-info #custom-disk.low {
+  background-image: url("icons/disk-low.svg");
+}
+
+#system-info #custom-disk.medium {
+  background-image: url("icons/disk-medium.svg");
+}
+
+#system-info #custom-disk.high {
+  background-color: #E06C75;
+  background-image: url("icons/disk-high.svg");
+  color: white;
+}
+
+#system-info #custom-disk.critical {
+  background-color: #E5484D;
+  background-image: url("icons/disk-critical.svg");
+  color: white;
+}
+
 #system-info #custom-temperature:hover,
 #system-info #custom-volume-out:hover,
-#system-info #custom-volume-in:hover {
+#system-info #custom-volume-in:hover,
+#system-info #custom-battery:hover,
+#system-info #custom-load:hover,
+#system-info #custom-memory:hover,
+#system-info #custom-swap:hover,
+#system-info #custom-disk:hover {
   background-color: gray;
 }
 
-#system-info #custom-temperature.critical:hover {
+#system-info #custom-temperature.critical:hover,
+#system-info #custom-battery.critical:hover,
+#system-info #custom-load.critical:hover,
+#system-info #custom-memory.critical:hover,
+#system-info #custom-swap.critical:hover,
+#system-info #custom-disk.critical:hover {
   background-color: #BE5046;
 }
 
 #system-info #custom-temperature.expanded,
 #system-info #custom-volume-out.expanded,
-#system-info #custom-volume-in.expanded {
+#system-info #custom-volume-in.expanded,
+#system-info #custom-battery.expanded,
+#system-info #custom-load.expanded,
+#system-info #custom-memory.expanded,
+#system-info #custom-swap.expanded,
+#system-info #custom-disk.expanded {
   background-position: 7px center;
   padding-left: 26px;
 }

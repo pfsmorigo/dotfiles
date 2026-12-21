@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Cylinder body (high contrast on critical red pill) -->
+  <path d="M 2.2 3.8 L 2.2 12.2 A 5.8 2.1 0 0 0 13.8 12.2 L 13.8 3.8"
+        fill="#1E222A" stroke="#FFFFFF" stroke-width="1.2"/>
+  <!-- Fill: critical (>= 95% used) -->
+  <rect x="2.9" y="5.0" width="10.2" height="7.2" rx="0.8" fill="#E5484D"/>
+  <!-- Top platter -->
+  <ellipse cx="8" cy="3.8" rx="5.8" ry="2.1" fill="#1E222A" stroke="#FFFFFF" stroke-width="1.2"/>
+</svg>

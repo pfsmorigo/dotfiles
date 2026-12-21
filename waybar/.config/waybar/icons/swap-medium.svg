@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Swap arrows: medium (50-74% used) -->
+  <g fill="none" stroke="#FACC15" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 2.0 5.5 H 12.4 M 10.6 3.7 L 12.8 5.5 L 10.6 7.3"/>
+    <path d="M 14.0 10.5 H 3.6 M 5.4 8.7 L 3.2 10.5 L 5.4 12.3"/>
+  </g>
+</svg>
