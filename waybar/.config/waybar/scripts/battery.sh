@@ -3,14 +3,11 @@
 # Reads the battery power supply and outputs Waybar JSON with a CSS class for
 # the charge level (critical, low, medium, high, full) or the charging state
 # so style.css can swap battery SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the percentage (and charge/discharge time) next to the icon.
+# The percentage readout is always emitted; style.css keeps the module
+# icon-only and reveals the text on hover.
 # Hidden automatically on hosts without a battery (like check_updates.sh).
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-battery-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -25,16 +22,6 @@ emit_json() {
             "$text" "$tooltip" "$@"
     fi
 }
-
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+13 waybar 2>/dev/null || true
-    exit 0
-fi
 
 find_battery() {
     local supply type
@@ -88,18 +75,10 @@ if [ -r "$time_file" ]; then
     fi
 fi
 
-status_line="${capacity}% (${status})${time_text}"
-
-if [ -f "$state_file" ]; then
-    if [ "$level" = "charging" ]; then
-        text="⚡ ${capacity}%"
-    else
-        text="${capacity}%"
-    fi
-    tooltip="${status_line}"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
+if [ "$level" = "charging" ]; then
+    text="⚡ ${capacity}%"
 else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
+    text="${capacity}%"
 fi
+
+emit_json "$text" "${capacity}% (${status})${time_text}" "$level"

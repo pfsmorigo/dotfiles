@@ -3,13 +3,10 @@
 # Reads /proc/meminfo and outputs Waybar JSON with a CSS class for the swap
 # usage level (idle, low, medium, high, critical) so style.css can swap swap
 # SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the used percentage next to the icon.
+# The percentage readout is always emitted; style.css keeps the module
+# icon-only and reveals the text on hover.
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-swap-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -24,16 +21,6 @@ emit_json() {
             "$text" "$tooltip" "$@"
     fi
 }
-
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+16 waybar 2>/dev/null || true
-    exit 0
-fi
 
 humanize_kb() {
     awk -v kb="$1" 'BEGIN {
@@ -51,7 +38,7 @@ if [ -r /proc/meminfo ]; then
         END { print total + 0, free + 0 }
     ' /proc/meminfo)
 else
-    emit_json "$zero_width_space" "Swap information unavailable" "idle"
+    emit_json "" "Swap information unavailable" "idle"
     exit 0
 fi
 
@@ -80,12 +67,4 @@ else
     status_line="Swap: ${used_h} used of ${total_h} (${pct}%)"
 fi
 
-if [ -f "$state_file" ]; then
-    text="${pct}%"
-    tooltip="${status_line}"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
-else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
-fi
+emit_json "${pct}%" "$status_line" "$level"

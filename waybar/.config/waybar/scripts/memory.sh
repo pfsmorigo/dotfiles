@@ -3,13 +3,10 @@
 # Reads /proc/meminfo and outputs Waybar JSON with a CSS class for the RAM
 # usage level (idle, low, medium, high, critical) so style.css can swap DIMM
 # SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the used percentage next to the icon.
+# The percentage readout is always emitted; style.css keeps the module
+# icon-only and reveals the text on hover.
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-memory-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -24,16 +21,6 @@ emit_json() {
             "$text" "$tooltip" "$@"
     fi
 }
-
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+15 waybar 2>/dev/null || true
-    exit 0
-fi
 
 humanize_kb() {
     awk -v kb="$1" 'BEGIN {
@@ -52,12 +39,12 @@ if [ -r /proc/meminfo ]; then
         END { print total + 0, avail + 0 }
     ' /proc/meminfo)
 else
-    emit_json "$zero_width_space" "Memory information unavailable" "idle"
+    emit_json "" "Memory information unavailable" "idle"
     exit 0
 fi
 
 if [ "$total_kb" -eq 0 ]; then
-    emit_json "$zero_width_space" "Memory information unavailable" "idle"
+    emit_json "" "Memory information unavailable" "idle"
     exit 0
 fi
 
@@ -78,14 +65,5 @@ fi
 
 used_h=$(humanize_kb "$used_kb")
 total_h=$(humanize_kb "$total_kb")
-status_line="RAM: ${used_h} used of ${total_h} (${pct}%)"
 
-if [ -f "$state_file" ]; then
-    text="${pct}%"
-    tooltip="${status_line}"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
-else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
-fi
+emit_json "${pct}%" "RAM: ${used_h} used of ${total_h} (${pct}%)" "$level"

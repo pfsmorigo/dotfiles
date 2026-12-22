@@ -3,13 +3,10 @@
 # Reads the CPU/system thermal sensor and outputs Waybar JSON with a CSS class
 # for the temperature level (cold, cool, warm, hot, critical) so style.css can
 # swap thermometer SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the numeric temperature next to the icon.
+# The numeric readout is always emitted; style.css keeps the module icon-only
+# and reveals the text on hover.
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-temperature-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -24,16 +21,6 @@ emit_json() {
             "$text" "$tooltip" "$@"
     fi
 }
-
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+10 waybar 2>/dev/null || true
-    exit 0
-fi
 
 sensor_path=""
 sensor_label=""
@@ -90,7 +77,7 @@ find_sensor() {
 }
 
 if ! find_sensor; then
-    emit_json "$zero_width_space" "Temperature sensor unavailable" "cold"
+    emit_json "" "Temperature sensor unavailable" "cold"
     exit 0
 fi
 
@@ -109,12 +96,4 @@ else
     level="cold"
 fi
 
-if [ -f "$state_file" ]; then
-    text="${temp_c}°C"
-    tooltip="${temp_c}°C (${sensor_label})"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
-else
-    text="$zero_width_space"
-    tooltip="${temp_c}°C (${sensor_label})"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
-fi
+emit_json "${temp_c}°C" "${temp_c}°C (${sensor_label})" "$level"

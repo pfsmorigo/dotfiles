@@ -57,7 +57,6 @@
 		"interval": 1,
 		"signal": 11,
 		"exec": "~/.config/waybar/scripts/volume.sh out",
-		"on-click": "~/.config/waybar/scripts/volume.sh out --toggle",
 		"on-click-middle": "~/.config/waybar/scripts/volume.sh out --mute",
 		"on-click-right": "pavucontrol",
 		"on-scroll-up": "~/.config/waybar/scripts/volume.sh out --up",
@@ -69,7 +68,6 @@
 		"interval": 1,
 		"signal": 12,
 		"exec": "~/.config/waybar/scripts/volume.sh in",
-		"on-click": "~/.config/waybar/scripts/volume.sh in --toggle",
 		"on-click-middle": "~/.config/waybar/scripts/volume.sh in --mute",
 		"on-click-right": "pavucontrol",
 		"on-scroll-up": "~/.config/waybar/scripts/volume.sh in --up",
@@ -79,50 +77,38 @@
 		"format": "{}",
 		"return-type": "json",
 		"interval": 1,
-		"signal": 14,
-		"exec": "~/.config/waybar/scripts/load.sh",
-		"on-click": "~/.config/waybar/scripts/load.sh --toggle"
+		"exec": "~/.config/waybar/scripts/load.sh"
 	},
 	"custom/memory": {
 		"format": "{}",
 		"return-type": "json",
 		"interval": 3,
-		"signal": 15,
-		"exec": "~/.config/waybar/scripts/memory.sh",
-		"on-click": "~/.config/waybar/scripts/memory.sh --toggle"
+		"exec": "~/.config/waybar/scripts/memory.sh"
 	},
 	"custom/swap": {
 		"format": "{}",
 		"return-type": "json",
 		"interval": 3,
-		"signal": 16,
-		"exec": "~/.config/waybar/scripts/swap.sh",
-		"on-click": "~/.config/waybar/scripts/swap.sh --toggle"
+		"exec": "~/.config/waybar/scripts/swap.sh"
 	},
 	"custom/disk": {
 		"format": "{}",
 		"return-type": "json",
 		"interval": 30,
-		"signal": 17,
-		"exec": "~/.config/waybar/scripts/disk.sh",
-		"on-click": "~/.config/waybar/scripts/disk.sh --toggle"
+		"exec": "~/.config/waybar/scripts/disk.sh"
 	},
 	"custom/temperature": {
 		"format": "{}",
 		"return-type": "json",
 		"interval": 2,
-		"signal": 10,
-		"exec": "~/.config/waybar/scripts/temperature.sh",
-		"on-click": "~/.config/waybar/scripts/temperature.sh --toggle"
+		"exec": "~/.config/waybar/scripts/temperature.sh"
 	},
 	"custom/battery": {
 		"format": "{}",
 		"return-type": "json",
 		"hide-empty-text": true,
 		"interval": 5,
-		"signal": 13,
-		"exec": "~/.config/waybar/scripts/battery.sh",
-		"on-click": "~/.config/waybar/scripts/battery.sh --toggle"
+		"exec": "~/.config/waybar/scripts/battery.sh"
 	},
 	"clock": {
 		"format": "{:%H:%M}",

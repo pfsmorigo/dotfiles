@@ -3,11 +3,11 @@
 # Separate Waybar audio output (sink) and input (source) volume helper using
 # WirePlumber (wpctl) with a PulseAudio (pactl) fallback.
 # Emits Waybar JSON with level classes (muted, low, medium, high, over) so
-# style.css swaps SVG icons. Icon-only by default; left-click (--toggle)
-# expands/collapses the numeric percentage.
+# style.css swaps SVG icons. The percentage readout is always emitted;
+# style.css keeps the module icon-only and reveals the text on hover.
 #
 # Usage:
-#   volume.sh out|in [--toggle|--mute|--up|--down]
+#   volume.sh out|in [--mute|--up|--down]
 
 set -euo pipefail
 
@@ -30,13 +30,10 @@ case "$mode" in
         label="Input"
         ;;
     *)
-        echo "Usage: $0 out|in [--toggle|--mute|--up|--down]" >&2
+        echo "Usage: $0 out|in [--mute|--up|--down]" >&2
         exit 1
         ;;
 esac
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-volume-${mode}-expanded"
-zero_width_space=$'\u200b'
 
 notify_waybar() {
     pkill "-RTMIN+${signal}" waybar 2>/dev/null || true
@@ -57,15 +54,6 @@ emit_json() {
 }
 
 case "$action" in
-    --toggle)
-        if [ -f "$state_file" ]; then
-            rm -f "$state_file"
-        else
-            : > "$state_file"
-        fi
-        notify_waybar
-        exit 0
-        ;;
     --mute)
         if command -v wpctl >/dev/null 2>&1; then
             wpctl set-mute "$wp_target" toggle >/dev/null 2>&1 || true
@@ -129,7 +117,7 @@ elif command -v pactl >/dev/null 2>&1; then
 fi
 
 if [ -z "$vol" ]; then
-    emit_json "$zero_width_space" "${label}: audio unavailable" "muted"
+    emit_json "" "${label}: audio unavailable" "muted"
     exit 0
 fi
 
@@ -155,16 +143,11 @@ if [ -n "$device" ]; then
     status_line="${status_line} — ${device}"
 fi
 
-if [ -f "$state_file" ]; then
-    if [ "$muted" -eq 1 ]; then
-        text="Muted"
-    else
-        text="${vol}%"
-    fi
-    tooltip="${status_line}"$'\n'"Left-click: collapse | Middle-click: mute"$'\n'"Right-click: pavucontrol | Scroll: ±5%"
-    emit_json "$text" "$tooltip" "$level" "expanded"
+if [ "$muted" -eq 1 ]; then
+    text="Muted"
 else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand | Middle-click: mute"$'\n'"Right-click: pavucontrol | Scroll: ±5%"
-    emit_json "$text" "$tooltip" "$level"
+    text="${vol}%"
 fi
+
+tooltip="${status_line}"$'\n'"Middle-click: mute"$'\n'"Right-click: pavucontrol | Scroll: ±5%"
+emit_json "$text" "$tooltip" "$level"

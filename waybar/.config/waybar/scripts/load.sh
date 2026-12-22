@@ -3,13 +3,10 @@
 # Reads the system load average and outputs Waybar JSON with a CSS class for
 # the load level (idle, low, medium, high, critical) relative to the CPU core
 # count so style.css can swap CPU chip SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the 1-minute load next to the icon.
+# The load readout is always emitted; style.css keeps the module icon-only and
+# reveals the text on hover.
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-load-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -25,20 +22,10 @@ emit_json() {
     fi
 }
 
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+14 waybar 2>/dev/null || true
-    exit 0
-fi
-
 if [ -r /proc/loadavg ]; then
     read -r load1 load5 load15 _ < /proc/loadavg
 else
-    emit_json "$zero_width_space" "Load average unavailable" "idle"
+    emit_json "" "Load average unavailable" "idle"
     exit 0
 fi
 
@@ -65,12 +52,4 @@ fi
 
 status_line="Load average: ${load1} (1m) / ${load5} (5m) / ${load15} (15m) on ${cores} cores"
 
-if [ -f "$state_file" ]; then
-    text="${load1}"
-    tooltip="${status_line}"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
-else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
-fi
+emit_json "$load1" "$status_line" "$level"

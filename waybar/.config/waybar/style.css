@@ -80,6 +80,9 @@ window#waybar.empty #window {
   background: linear-gradient(180deg, #7CBDF2, #5A8AE0);
 }
 
+/* SVG modules stay icon-only; the readout text is revealed on hover.
+   Waybar sets the module name on the Gtk::Label itself, so #custom-X already
+   targets the label (font-size: 0px collapses it to zero width). */
 #system-info #custom-temperature,
 #system-info #custom-volume-out,
 #system-info #custom-volume-in,
@@ -93,6 +96,7 @@ window#waybar.empty #window {
   background-size: 16px 16px;
   background-position: center;
   min-width: 16px;
+  font-size: 0px;
 }
 
 #system-info #custom-temperature {
@@ -310,6 +314,9 @@ window#waybar.empty #window {
 #system-info #custom-swap:hover,
 #system-info #custom-disk:hover {
   background-color: gray;
+  background-position: 7px center;
+  padding-left: 26px;
+  font-size: 12px;
 }
 
 #system-info #custom-temperature.critical:hover,
@@ -319,18 +326,6 @@ window#waybar.empty #window {
 #system-info #custom-swap.critical:hover,
 #system-info #custom-disk.critical:hover {
   background-color: #BE5046;
-}
-
-#system-info #custom-temperature.expanded,
-#system-info #custom-volume-out.expanded,
-#system-info #custom-volume-in.expanded,
-#system-info #custom-battery.expanded,
-#system-info #custom-load.expanded,
-#system-info #custom-memory.expanded,
-#system-info #custom-swap.expanded,
-#system-info #custom-disk.expanded {
-  background-position: 7px center;
-  padding-left: 26px;
 }
 
 @keyframes blink {

@@ -3,13 +3,10 @@
 # Reads the root filesystem usage and outputs Waybar JSON with a CSS class for
 # the usage level (idle, low, medium, high, critical) so style.css can swap
 # drive SVG icons.
-# By default shows only the SVG icon; left-click (--toggle) expands/collapses
-# the free space next to the icon.
+# The free-space readout is always emitted; style.css keeps the module
+# icon-only and reveals the text on hover.
 
 set -euo pipefail
-
-state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-disk-expanded"
-zero_width_space=$'\u200b'
 
 emit_json() {
     local text="$1"
@@ -25,16 +22,6 @@ emit_json() {
     fi
 }
 
-if [ "${1:-}" = "--toggle" ]; then
-    if [ -f "$state_file" ]; then
-        rm -f "$state_file"
-    else
-        : > "$state_file"
-    fi
-    pkill -RTMIN+17 waybar 2>/dev/null || true
-    exit 0
-fi
-
 humanize_bytes() {
     awk -v b="$1" 'BEGIN {
         if (b >= 1099511627776) printf "%.1fTiB", b / 1099511627776;
@@ -47,14 +34,14 @@ humanize_bytes() {
 stats=$(df -B1 --output=used,avail,size / 2>/dev/null | awk 'NR==2 { print $1, $2, $3 }')
 
 if [ -z "$stats" ]; then
-    emit_json "$zero_width_space" "Disk information unavailable" "idle"
+    emit_json "" "Disk information unavailable" "idle"
     exit 0
 fi
 
 read -r used_b avail_b total_b <<< "$stats"
 
 if [ "$total_b" -eq 0 ]; then
-    emit_json "$zero_width_space" "Disk information unavailable" "idle"
+    emit_json "" "Disk information unavailable" "idle"
     exit 0
 fi
 
@@ -76,14 +63,5 @@ used_h=$(humanize_bytes "$used_b")
 free_h=$(humanize_bytes "$avail_b")
 total_h=$(humanize_bytes "$total_b")
 free_pct=$((100 - pct))
-status_line="/: ${free_h} free (${free_pct}% free)"$'\n'"${used_h} used of ${total_h} (${pct}%)"
 
-if [ -f "$state_file" ]; then
-    text="${free_h}"
-    tooltip="${status_line}"$'\n'"Left-click: collapse"
-    emit_json "$text" "$tooltip" "$level" "expanded"
-else
-    text="$zero_width_space"
-    tooltip="${status_line}"$'\n'"Left-click: expand"
-    emit_json "$text" "$tooltip" "$level"
-fi
+emit_json "$free_h" "/: ${free_h} free (${free_pct}% free)"$'\n'"${used_h} used of ${total_h} (${pct}%)" "$level"
